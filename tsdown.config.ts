@@ -23,6 +23,11 @@ const getPackageName = (filePath: string): string | null => {
 }
 
 export default defineConfig({
+  // buffer-equal-constant-time@1.0.1 在新版 Node.js 上加载即崩溃（读取已移除的 buffer.SlowBuffer），
+  // 构建时用等价实现替换，避免该包被打进产物
+  alias: {
+    'buffer-equal-constant-time': path.resolve('src/shims/buffer-equal-constant-time.cjs'),
+  },
   entry: [
     'src/index.ts',
     'src/__dirname.ts'
